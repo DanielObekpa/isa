@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <link rel="icon" href="jonathan.jpg" type="image/png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iread Library</title>
+
+   <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+    }
+
+    section.slider-section {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slider {
+      width: 100%;
+      height: 100%;
+    }
+
+    .slides {
+      display: flex;
+      width: 400%; /* Adjust for number of images */
+      height: 100%;
+      animation: slide 16s infinite;
+    }
+
+    .slides img {
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    @keyframes slide {
+      0%   { transform: translateX(0); }
+      25%  { transform: translateX(-100vw); }
+      50%  { transform: translateX(-200vw); }
+      75%  { transform: translateX(-300vw); }
+      100% { transform: translateX(0); }
+    }
+    
+    .text-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      text-align: center;
+      background-color: #ffffffcc; /* White background with a little transparency */
+      color: #222;
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+      max-width: 90%;
+    }
+
+    .text-overlay h1 {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    .text-overlay p {
+      font-size: 20px;
+    }
+  </style>
+
+
+
+  <link rel="stylesheet" href="index.css" />
+
+  <!-- Font Awesome for Social Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header" id="home">
+    <div class="logo">
+      <img src="jonathan.jpg" alt="Library Logo" />
+      <h1>iread Library</h1>
+    </div>
+   <nav class="navbar">
+    <ul class="menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="abt.html">About</a></li>
+      
+      <li class="dropdown">
+        <a href="#">Book</a>
+        <ul class="dropdown-content">
+          <li><a href="#">Real</a></li>
+          <li><a href="#">Fiction</a></li>
+        </ul>
+      </li>
+        
+      <li class="dropdown">
+        <a href="#">Events</a>
+        <ul class="dropdown-content">
+          <li><a href="#">Option 4.1</a></li>
+          <li><a href="#">Option 4.2</a></li>
+        </ul>
+      </li>
+        
+    </ul>
+  </nav>
+  </header>
+
+  <!-- Image Slider -->
+    <section class="slider-section">
+    <div class="slider">
+      <div class="slides">
+        <!-- Replace these URLs with your images -->
+        <img src="images/book1.jpg" alt="Slide 1">
+        <img src="images/book2.webp" alt="Slide 2">
+        <img src="images/book3.jpg" alt="Slide 3">
+        <img src="images/book1.jpg" alt="Slide 4">
+      </div>
+    </div>
+        <!-- Text box with background -->
+    <div class="text-overlay">
+      <h1>Reader Are Leader</h1>
+      <p>"Reading is essential for those who seek to rise above the ordinary."
+— Jim Rohn
+</p>
+    </div>
+  </section>
+
+
+
+  <!-- President Section -->
+  <section class="president" id="president">
+    <img src="jonathan2.jpg" alt="President" />
+    <div class="note">
+      <h2>President’s Note</h2>
+      <p>Dear Reader,</br>
+
+Whether you are new to the team or simply seeking direction, this note is meant to guide you—and anyone else reading—on what is expected and how we work best together.
+
+First, stay committed to clear and respectful communication. If you’re unsure about something, speak up. If you have an idea, share it. This goes for everyone—progress happens when we’re honest and proactive in how we talk to each other.
+
+Second, I encourage you—and all readers—to take full ownership of your responsibilities. Be accountable for your work. Keep track of your deadlines. Don’t wait to be reminded—your role matters, and your effort reflects on the whole team.
+
+To everyone reading this: support one another. We work in a shared space of ideas, challenges, and victories. Teamwork isn’t just a phrase here—it’s the way we reach our goals faster, better, and with more satisfaction.
+
+Also, let’s not forget growth. Whether you're the one reading this directly or a team member observing from the side, never stop learning. Improve your skills, seek feedback, and help others do the same. Growth isn't just personal—it's collective.
+
+Lastly, I ask each of you to bring professionalism, reliability, and a positive attitude into everything you do. Be the teammate you’d want to work with. It makes a bigger difference than you might realize.
+
+We all have a part to play, and yours is just as important as mine. Let's hold each other to a high standard—and lift each other up while we do it.
+
+Stay focused. Stay dependable. Let’s move forward—together.
+
+Best regards, </br>
+[Jonathan Isah] </br>
+Team Lead
+</p>
+    </div>
+  </section>
+
+
+
+
+ <!--Quote slidding section-->
+<div class="quote-container">
+    <p id="quote" class="fade">Loading...</p>
+  </div>
+
+  <script>
+    const quotes = [
+      "The best way to get started is to quit talking and begin doing.",     // fade
+      "Don’t let yesterday take up too much of today.",                     // slide
+      "It’s not whether you get knocked down, it’s whether you get up.",    // fade
+      "People who are crazy enough to think they can change the world, are the ones who do.", // slide
+      "Success usually comes to those who are too busy to be looking for it." // fade
+    ];
+
+    const quoteElement = document.getElementById("quote");
+    let index = 0;
+
+    function showQuote() {
+      // Remove previous animation classes
+      quoteElement.classList.remove("fade", "slide");
+
+      // Decide animation type (even = fade, odd = slide)
+      const animation = index % 2 === 0 ? "fade" : "slide";
+      quoteElement.classList.add(animation);
+
+      // Change the text after a tiny delay to allow reflow
+      setTimeout(() => {
+        quoteElement.textContent = quotes[index];
+      }, 100); // slight delay for class animation to kick in
+
+      index = (index + 1) % quotes.length;
+    }
+
+    setInterval(showQuote, 4000); // every 4 seconds
+    showQuote(); // initial
+  </script>
+
+ 
+
+
+  <!-- Search Bar -->
+  <section class="search" id="search">
+    <input type="text" placeholder="Search for a book..." />
+    <button>Search</button>
+  </section>
+
+  <!-- Book Grid -->
+  <section class="books" id="books">
+    <h2>Available Books</h2>
+      <a href="#" class="see-more">See More</a>
+     
+    <div class="book-grid">
+      <div class="book-card">
+        <img src="images/dl1.png" alt="Book Title 1" />
+        <h3>Uncome You</h3>
+        <p>Author: Jonathan Isah</p>
+      </div>
+      <div class="book-card">
+        <img src="images/dl2.webp" alt="Book Title 2" />
+        <h3>Uncommon You</h3>
+        <p>Author: Jonthan Isah</p>
+      </div>
+      <div class="book-card">
+        <img src="images/dl3.jpg" alt="Book Title 2" />
+        <h3>Releasing Your Gifts</h3>
+        <p>Author: Jonathan Isah</p>
+      </div>
+      <div class="book-card">
+        <img src="images/dl4.jpg" alt="Book Title 2" />
+        <h3>The Road of Success</h3>
+        <p>Author: Jonathan Isah</p>
+      </div>
+      <div class="book-card">
+        <img src="images/bk3.webp" alt="Book Title 1" />
+        <h3>Scaling Heigher</h3>
+        <p>Author: Jonathan Isah</p>
+      </div>
+      <div class="book-card">
+        <img src="images/bk2.png" alt="Book Title 2" />
+        <h3>Eficacy of Studies</h3>
+        <p>Author: Jonthan Isah</p>
+      </div>
+      <div class="book-card">
+        <img src="images/bk1.jpg" alt="Book Title 2" />
+        <h3>The Latent Energy</h3>
+        <p>Author: Jonathan Isah</p>
+      </div>
+      
+      <!-- Add more book cards here -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section about">
+        <h2>About the Library</h2>
+        <p>Your trusted digital book hub for reading, learning, and research.</p>
+      </div>
+
+      <div class="footer-section contact">
+        <h2>Contact</h2>
+        <p><i class="fas fa-map-marker-alt"></i> 123 Library Lane, Booktown, BK 10001</p>
+        <p><i class="fas fa-envelope"></i> <a href="mailto:info@booklibrary.com">info@booklibrary.com</a></p>
+      </div>
+
+      <div class="footer-section links">
+        <h2>Quick Access</h2>
+        <ul>
+          <li><a href="index.html"><i class="fas fa-angle-right"></i> Home</a></li>
+          <li><a href="abt.html"><i class="fas fa-angle-right"></i> About</a></li>
+          <li><a href="#president"><i class="fas fa-angle-right"></i> Book</a></li>
+          <li><a href="#search"><i class="fas fa-angle-right"></i> Events</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section social">
+        <h2>Follow Us</h2>
+        <div class="social-icons">
+          <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+          <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 iread Community | All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
